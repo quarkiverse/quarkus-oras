@@ -91,6 +91,48 @@ endif::add-copy-button-to-env-var[]
 |string
 |`+++.+++`
 
+a| [[quarkus-oras_quarkus-oras-layouts-extraction-limits-max-bytes]] [.property-path]##link:#quarkus-oras_quarkus-oras-layouts-extraction-limits-max-bytes[`+++quarkus.oras.layouts.extraction-limits.max-bytes+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oras.layouts.extraction-limits.max-bytes+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Maximum number of bytes that can be extracted from an archive. Defaults to the ORAS SDK default (10 GiB)
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORAS_LAYOUTS_EXTRACTION_LIMITS_MAX_BYTES+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORAS_LAYOUTS_EXTRACTION_LIMITS_MAX_BYTES+++`
+endif::add-copy-button-to-env-var[]
+--
+|long
+|
+
+a| [[quarkus-oras_quarkus-oras-layouts-extraction-limits-max-entries]] [.property-path]##link:#quarkus-oras_quarkus-oras-layouts-extraction-limits-max-entries[`+++quarkus.oras.layouts.extraction-limits.max-entries+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oras.layouts.extraction-limits.max-entries+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Maximum number of entries that can be extracted from an archive. Defaults to the ORAS SDK default (1,000,000)
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORAS_LAYOUTS_EXTRACTION_LIMITS_MAX_ENTRIES+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORAS_LAYOUTS_EXTRACTION_LIMITS_MAX_ENTRIES+++`
+endif::add-copy-button-to-env-var[]
+--
+|long
+|
+
 a|icon:lock[title=Fixed at build time] [[quarkus-oras_quarkus-oras-registries-names-enabled]] [.property-path]##link:#quarkus-oras_quarkus-oras-registries-names-enabled[`+++quarkus.oras.registries."names".enabled+++`]##
 ifdef::add-copy-button-to-config-props[]
 config_property_copy_button:+++quarkus.oras.registries."names".enabled+++[]
@@ -364,6 +406,92 @@ Environment variable: `+++QUARKUS_ORAS_REGISTRIES__NAMES__CA_BUNDLE+++`
 endif::add-copy-button-to-env-var[]
 --
 |string
+|
+
+a| [[quarkus-oras_quarkus-oras-registries-names-transport-locked]] [.property-path]##link:#quarkus-oras_quarkus-oras-registries-names-transport-locked[`+++quarkus.oras.registries."names".transport-locked+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oras.registries."names".transport-locked+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Lock the transport (secure or insecure) to the one configured for this registry.
+When enabled, the `insecure` setting of `registries.conf` entries is ignored for this registry.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORAS_REGISTRIES__NAMES__TRANSPORT_LOCKED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORAS_REGISTRIES__NAMES__TRANSPORT_LOCKED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a| [[quarkus-oras_quarkus-oras-registries-names-registries-conf]] [.property-path]##link:#quarkus-oras_quarkus-oras-registries-names-registries-conf[`+++quarkus.oras.registries."names".registries-conf+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oras.registries."names".registries-conf+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The `registries.conf` files to use (aliases, unqualified search registries, mirrors, blocked registries...).
+If not set, the default system locations are used.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORAS_REGISTRIES__NAMES__REGISTRIES_CONF+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORAS_REGISTRIES__NAMES__REGISTRIES_CONF+++`
+endif::add-copy-button-to-env-var[]
+--
+|list of path
+|
+
+a| [[quarkus-oras_quarkus-oras-registries-names-extraction-limits-max-bytes]] [.property-path]##link:#quarkus-oras_quarkus-oras-registries-names-extraction-limits-max-bytes[`+++quarkus.oras.registries."names".extraction-limits.max-bytes+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oras.registries."names".extraction-limits.max-bytes+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Maximum number of bytes that can be extracted from an archive. Defaults to the ORAS SDK default (10 GiB)
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORAS_REGISTRIES__NAMES__EXTRACTION_LIMITS_MAX_BYTES+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORAS_REGISTRIES__NAMES__EXTRACTION_LIMITS_MAX_BYTES+++`
+endif::add-copy-button-to-env-var[]
+--
+|long
+|
+
+a| [[quarkus-oras_quarkus-oras-registries-names-extraction-limits-max-entries]] [.property-path]##link:#quarkus-oras_quarkus-oras-registries-names-extraction-limits-max-entries[`+++quarkus.oras.registries."names".extraction-limits.max-entries+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oras.registries."names".extraction-limits.max-entries+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Maximum number of entries that can be extracted from an archive. Defaults to the ORAS SDK default (1,000,000)
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORAS_REGISTRIES__NAMES__EXTRACTION_LIMITS_MAX_ENTRIES+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORAS_REGISTRIES__NAMES__EXTRACTION_LIMITS_MAX_ENTRIES+++`
+endif::add-copy-button-to-env-var[]
+--
+|long
 |
 
 a| [[quarkus-oras_quarkus-oras-registries-names-secure]] [.property-path]##link:#quarkus-oras_quarkus-oras-registries-names-secure[`+++quarkus.oras.registries."names".secure+++`]##

@@ -26,6 +26,11 @@ public class OrasResourceTest {
     }
 
     @Test
+    public void testRegistriesConf() {
+        given().when().get("/oras/registries-conf").then().statusCode(200).body(is("docker.io/library/alpine false"));
+    }
+
+    @Test
     public void testPullIndexAndCheckMetrics() {
         given().when().get("/oras/pull-index").then().statusCode(200);
         given().when().get("/q/metrics")

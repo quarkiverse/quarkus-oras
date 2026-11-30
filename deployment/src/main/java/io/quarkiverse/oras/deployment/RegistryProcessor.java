@@ -141,6 +141,17 @@ class RegistryProcessor {
 
     @BuildStep
     @SuppressWarnings("unused")
+    ReflectiveClassBuildItem registerRegistriesConfReflection() {
+        // TODO: remove once oras-java-sdk annotates RegistriesConf$Config with @OrasModel
+        return ReflectiveClassBuildItem.builder("land.oras.auth.RegistriesConf$Config")
+                .methods()
+                .constructors()
+                .fields()
+                .build();
+    }
+
+    @BuildStep
+    @SuppressWarnings("unused")
     ReflectiveClassBuildItem registerOrasReflection(CombinedIndexBuildItem combinedIndex) {
 
         var annotations = combinedIndex.getIndex().getAnnotations(DotName.createSimple(OrasModel.class.getName()));
