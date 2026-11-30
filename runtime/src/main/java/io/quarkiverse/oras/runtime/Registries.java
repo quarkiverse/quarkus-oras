@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.quarkus.arc.Arc;
 import land.oras.Registry;
+import land.oras.auth.RegistriesConf;
 import land.oras.policy.ContainersPolicy;
 
 @Singleton
@@ -115,6 +116,20 @@ public class Registries {
         if (configuration.caBundle().isPresent()) {
             builder.withCaContent(configuration.caBundle().get());
         }
+
+        // Lock transport to ignore registries.conf insecure flag
+        if (configuration.transportLocked().isPresent()) {
+            builder.withTransportLocked(configuration.transportLocked().get());
+        }
+
+        // Replace the registries.conf loaded by defaults
+        if (configuration.registriesConf().isPresent()) {
+            builder.withRegistriesConf(RegistriesConf.newConf(configuration.registriesConf().get()));
+        }
+
+        // Extraction limits
+        ExtractionLimitsConfiguration.toExtractionLimits(configuration.extractionLimits())
+                .ifPresent(builder::withExtractionLimits);
 
         // Set MeterRegistry if available (optional dependency)
         if (meterRegistry != null && !meterRegistry.isUnsatisfied()) {

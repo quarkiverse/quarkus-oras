@@ -56,6 +56,36 @@ public class MySampleService {
 }
 ----
 
+=== registries.conf and transport
+
+By default, `registries.conf` is loaded from the default system locations (aliases, unqualified search registries, mirrors and blocked registries).
+You can provide your own files per registry:
+
+[source,properties]
+----
+quarkus.oras.registries.dockerhub.registries-conf=/etc/my-app/registries.conf
+----
+
+An `insecure = true` entry in `registries.conf` can switch a registry to plain HTTP.
+To keep the transport defined by the `secure` property regardless of `registries.conf`, lock it:
+
+[source,properties]
+----
+quarkus.oras.registries.dockerhub.transport-locked=true
+----
+
+=== Extraction limits
+
+Archive extraction is limited in size and number of entries (ORAS SDK defaults: 10 GiB and 1,000,000 entries).
+Limits can be tuned per registry and for OCI layouts (applies to layouts backed by a `.tar` archive):
+
+[source,properties]
+----
+quarkus.oras.registries.dockerhub.extraction-limits.max-bytes=21474836480
+quarkus.oras.registries.dockerhub.extraction-limits.max-entries=2000000
+quarkus.oras.layouts.extraction-limits.max-bytes=1073741824
+----
+
 The extension supports OCI layouts. OCI layouts are a way to store artifacts in a local directory.
 
 OCI layouts can be used to store artifacts in a local directory.

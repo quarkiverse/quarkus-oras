@@ -37,6 +37,9 @@ public class OrasResource {
     @OrasRegistry("defaults")
     Registry defaults;
 
+    @OrasRegistry("conf")
+    Registry conf;
+
     @OrasRegistry("devs1")
     Registry devService1Registry;
 
@@ -57,6 +60,14 @@ public class OrasResource {
             return Response.serverError().entity("OCI Layouts Recorder failed").build();
         }
         return Response.ok("Injection works").build();
+    }
+
+    @GET
+    @Path("/registries-conf")
+    @Produces(MediaType.TEXT_PLAIN)
+    public String registriesConf() {
+        ContainerRef ref = ContainerRef.parse("localhost:5000/library/alpine:latest");
+        return "%s %s".formatted(conf.getRegistriesConf().getAliases().get("myalias"), ref.isInsecure(conf));
     }
 
     @GET
