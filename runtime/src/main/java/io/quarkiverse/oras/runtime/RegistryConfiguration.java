@@ -1,6 +1,7 @@
 package io.quarkiverse.oras.runtime;
 
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Optional;
 
 import io.quarkus.runtime.annotations.ConfigGroup;
@@ -91,6 +92,27 @@ public interface RegistryConfiguration {
      * @return The CA bundle
      */
     Optional<String> caBundle();
+
+    /**
+     * Lock the transport (secure or insecure) to the one configured for this registry.
+     * When enabled, the `insecure` setting of `registries.conf` entries is ignored for this registry.
+     *
+     * @asciidoclet
+     */
+    Optional<Boolean> transportLocked();
+
+    /**
+     * The `registries.conf` files to use (aliases, unqualified search registries, mirrors, blocked registries...).
+     * If not set, the default system locations are used.
+     *
+     * @asciidoclet
+     */
+    Optional<List<Path>> registriesConf();
+
+    /**
+     * Limits applied when extracting archives
+     */
+    ExtractionLimitsConfiguration extractionLimits();
 
     /**
      * An optional boolean to enable secure connection.
