@@ -17,4 +17,9 @@ public interface OCILayoutsConfiguration {
     @WithDefault(".")
     String path();
 
+    /**
+     * Limits applied when extracting OCI layout archives (layout names ending with `.tar`)
+     */
+    ExtractionLimitsConfiguration extractionLimits();
+
 }

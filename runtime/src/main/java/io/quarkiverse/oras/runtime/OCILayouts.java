@@ -6,7 +6,6 @@ import java.util.concurrent.ConcurrentMap;
 
 import jakarta.inject.Singleton;
 
-import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -16,8 +15,14 @@ import land.oras.OCILayout;
 @Singleton
 public class OCILayouts {
 
-    @ConfigProperty(name = "quarkus.oras.layouts.path")
-    String path;
+    /**
+     * Runtime configuration
+     */
+    private final OCILayoutsConfiguration configuration;
+
+    public OCILayouts(OCILayoutsConfiguration configuration) {
+        this.configuration = configuration;
+    }
 
     /**
      * Logger
@@ -39,14 +44,17 @@ public class OCILayouts {
 
     private OCILayout createLayout(String name) {
         // Ensure the storage exists or create it
-        Path storagePath = Path.of(path);
+        Path storagePath = Path.of(configuration.path());
         if (!storagePath.toFile().exists()) {
             if (storagePath.toFile().mkdirs()) {
                 LOG.info("Created OCI storage directory: {}", storagePath);
             }
         }
         LOG.debug("Creating OCI layout for {}", name);
-        return OCILayout.builder().defaults(Path.of(path).resolve(name)).build();
+        OCILayout.Builder builder = OCILayout.builder().defaults(storagePath.resolve(name));
+        ExtractionLimitsConfiguration.toExtractionLimits(configuration.extractionLimits())
+                .ifPresent(builder::withExtractionLimits);
+        return builder.build();
     }
 
 }

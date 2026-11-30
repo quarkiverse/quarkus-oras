@@ -28,6 +28,8 @@ class OCILayoutConfigurationTest {
     void shouldHaveConfiguration() {
         assertTrue(registriesConfiguration.names().isEmpty(), "No registries should be configured");
         assertEquals("/var/storage", ociLayoutsConfiguration.path());
+        assertEquals(2048L, ociLayoutsConfiguration.extractionLimits().maxBytes().orElseThrow());
+        assertEquals(20L, ociLayoutsConfiguration.extractionLimits().maxEntries().orElseThrow());
     }
 
 }
